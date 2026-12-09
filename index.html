@@ -258,7 +258,10 @@
       <p class="page-foot-meta">
         <span>HTML · CSS · Vanilla JS</span>
         <a href="https://doi.org/10.1145/3664191" target="_blank" rel="noopener noreferrer">DOI</a>
-        <a href="Computer%20Science%20Curricula%202023.pdf" target="_blank" rel="noopener noreferrer" data-i18n="openPdf">原报告 PDF</a>
+        <a href="../data/Computer%20Science%20Curricula%202023.pdf" target="_blank" rel="noopener noreferrer" data-i18n="openPdf">原报告 PDF</a>
+        <span class="hit-badge" data-hits-host="limoso174.github.io"
+              data-hits-src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Flimoso174.github.io%2Fdashboard%2F&amp;label=%E6%B5%8F%E8%A7%88&amp;icon=github&amp;color=%23cfe2ff&amp;message=&amp;style=flat&amp;tz=UTC"
+              title="页面浏览量 · Page views" hidden></span>
       </p>
     </footer>
   </main>
@@ -319,5 +322,23 @@
   <script src="data.js"></script>
   <script src="app.js"></script>
   <script src="admin.js"></script>
+  <script>
+    // Page-view badge: only the deployed site requests it, so opening the files
+    // locally (file:// or any other host) never adds a hit to the counter.
+    (function () {
+      var slot = document.querySelector('.hit-badge[data-hits-src]');
+      if (!slot) return;
+      if (location.hostname !== slot.dataset.hitsHost) return;
+      var img = document.createElement('img');
+      img.src = slot.dataset.hitsSrc;
+      img.alt = '页面浏览量';
+      img.width = 101;
+      img.height = 20;
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      slot.appendChild(img);
+      slot.hidden = false;
+    })();
+  </script>
 </body>
 </html>

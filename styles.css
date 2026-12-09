@@ -2418,6 +2418,22 @@ tbody td b { color: var(--text); font-weight: 620; }
 .page-foot-meta { display: flex; flex-wrap: wrap; gap: 16px; margin-left: auto; }
 .page-foot-meta a { font-size: 13.5px; }
 
+/* Page-view counter: a 101×20 badge from hitscounter.dev, sat at the end of the
+   footer meta row. Sized in CSS so the SVG's own dimensions cannot shift the row. */
+.hit-badge { display: inline-flex; align-self: center; margin-left: auto; }
+.hit-badge[hidden] { display: none; }
+.hit-badge img {
+  display: block;
+  width: auto;
+  height: 20px;
+  border-radius: 4px;
+  opacity: 0.92;
+  transition: opacity 0.16s ease;
+}
+.hit-badge:hover img { opacity: 1; }
+[data-theme="dark"] .hit-badge img { opacity: 0.86; }
+[data-theme="dark"] .hit-badge:hover img { opacity: 1; }
+
 /* --------------------------------------------------------------------------
    Motion helpers
    -------------------------------------------------------------------------- */

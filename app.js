@@ -55,7 +55,8 @@
     SF: ['Systems'],
     SPD: ['Platform', 'Development']
   };
-  const PDF_HREF = 'Computer%20Science%20Curricula%202023.pdf';
+  // PDF lives in ../data/ (project root /data), while this page sits in /dashboard.
+  const PDF_HREF = '../data/Computer%20Science%20Curricula%202023.pdf';
 
   /* ------------------------------------------------------------------ i18n */
 
