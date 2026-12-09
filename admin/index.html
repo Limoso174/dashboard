@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理员入口</title>
+  <script>
+    // Hidden entry: /admin is never linked from the dashboard. This page only
+    // forwards to the dashboard in admin mode, so the editor can also be
+    // reached from the file system (…/admin/).
+    location.replace('../index.html#/admin');
+  </script>
+</head>
+<body>
+  <p style="font-family: system-ui, sans-serif; padding: 24px">正在打开管理界面…</p>
+</body>
+</html>

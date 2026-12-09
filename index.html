@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CS2023 课程概览：17 个知识领域、166 个知识单元、1,328 个主题与 823 个核心学时的交互式数据总览。">
+  <meta name="theme-color" content="#f2f3f6">
+  <title>CS2023 课程概览 · Computer Science Curricula 2023</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cs2023dash:theme');
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (dark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#08090c' : '#f2f3f6');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <script>
+    // Navigation preferences are applied before first paint so the rail never
+    // flashes as a top bar (or the reverse).
+    (function () {
+      try {
+        var prefs = JSON.parse(localStorage.getItem('cs2023dash:nav') || '{}');
+        if (prefs && prefs.rail) document.documentElement.dataset.nav = 'rail';
+        if (prefs && prefs.pin) document.documentElement.dataset.pinned = 'true';
+        if (prefs && prefs.w) document.documentElement.style.setProperty('--rail-w', Math.max(prefs.w, 144) + 'px');
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb--1"></span>
+    <span class="orb orb--2"></span>
+    <span class="orb orb--3"></span>
+    <span class="ambient-grain"></span>
+  </div>
+
+  <a class="skip-link" href="#main">跳到主要内容 / Skip to dashboard</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CS</span>
+        <span class="brand-text">
+          <strong data-i18n="appTitle">CS2023 课程概览</strong>
+          <small data-i18n="appSub">Computer Science Curricula 2023</small>
+        </span>
+      </div>
+
+      <div class="search" role="search">
+        <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="m12.7 12.7 4.1 4.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <input id="search" type="search" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list"
+               placeholder="搜索领域 / 单元 / 课程…" data-i18n-placeholder="searchPlaceholder">
+        <kbd aria-hidden="true">/</kbd>
+        <div class="search-results" id="searchResults" role="listbox" hidden></div>
+      </div>
+
+      <button class="icon-btn rail-search" id="railSearch" type="button" aria-label="搜索" data-i18n-aria="navSearch" title="搜索">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="m12.7 12.7 4.1 4.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="topbar-tools">
+        <div class="lang-switch" id="langSwitch" data-lang-switch role="group" data-i18n-aria="langSwitchLabel" aria-label="界面语言">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <button type="button" data-lang="zh" class="is-active" aria-pressed="true">中</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换浅色 / 深色模式" title="切换浅色 / 深色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M18.6 5.4l-1.4 1.4M6.8 17.2l-1.4 1.4"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 15.2A8.2 8.2 0 0 1 8.8 4 8.4 8.4 0 1 0 20 15.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="pinTopbar" type="button" aria-pressed="false" aria-label="固定导航栏" title="固定导航栏">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 4.2h6"/>
+            <path d="M9.8 4.2 8.6 10.6 6 13.6h12l-2.6-3-1.2-6.4"/>
+            <path d="M12 13.8v5.6"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="navMode" type="button" aria-pressed="false" aria-label="移到左侧" title="移到左侧">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.7" stroke-linejoin="round">
+            <rect x="3.4" y="4.6" width="17.2" height="14.8" rx="3.4"/>
+            <path d="M9.6 4.8v14.4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="filterbar">
+      <span class="filter-label" data-i18n="filterLabel">能力组</span>
+      <div class="chips" id="groupChips" role="group" data-i18n-aria="filterGroupAria" aria-label="按能力组筛选"></div>
+      <div class="filterbar-right">
+        <span class="snapshot" title="静态数据集，不随时间变化">
+          <span class="snapshot-dot" aria-hidden="true"></span>
+          <span data-i18n="snapshot">静态快照 · 2023</span>
+        </span>
+        <span class="filter-note" id="filterNote"></span>
+        <button type="button" class="link-btn" id="resetFilters" data-i18n="reset" data-i18n-aria="resetHint" disabled>重置</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="view" id="overviewView" aria-labelledby="overviewTitle">
+      <header class="page-head">
+        <div class="page-head-main">
+          <p class="eyebrow" data-i18n="overviewEyebrow">CS2023 · 数据总览</p>
+          <h1 id="overviewTitle" data-i18n="overviewTitle">CS2023 课程体系总览</h1>
+          <p class="page-sub" data-i18n="overviewSub">17 个知识领域、166 个知识单元与 1,328 个主题的规模、结构与分布。</p>
+        </div>
+      </header>
+
+      <section class="kpis" id="kpis" aria-label="核心指标" data-i18n-aria="kpiAria"></section>
+
+      <section class="board" aria-label="图表区" data-i18n-aria="boardAria">
+        <article class="card card--hours">
+          <header class="card-head">
+            <div class="card-head-text">
+              <h2 data-i18n="cardHoursTitle">核心学时分布</h2>
+              <p class="card-sub" data-i18n="cardHoursSub">按学时排序，点击任意领域查看单元与课程。</p>
+            </div>
+            <div class="segmented" id="metricSwitch" role="group" data-i18n-aria="metricAria" aria-label="学时口径">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button type="button" data-metric="total" class="is-active" aria-pressed="true" data-i18n="metricTotal">总学时</button>
+              <button type="button" data-metric="cs" aria-pressed="false">CS Core</button>
+              <button type="button" data-metric="ka" aria-pressed="false">KA Core</button>
+            </div>
+          </header>
+          <div class="bars" id="hoursBars"></div>
+          <p class="card-foot" id="hoursFoot"></p>
+        </article>
+
+        <article class="card card--share">
+          <header class="card-head">
+            <div class="card-head-text">
+              <h2 data-i18n="cardShareTitle">结构总览</h2>
+              <p class="card-sub" data-i18n="cardShareSub">花瓣按 CS / KA / 非核心主题比例分色，下方为能力组学时。</p>
+            </div>
+          </header>
+          <div class="rose-wrap">
+            <div class="rose" id="rose"></div>
+            <ul class="share-legend" id="shareLegend"></ul>
+          </div>
+          <ul class="rose-name-key" id="roseNameKey" aria-label="知识领域" data-i18n-aria="roseKeyAria"></ul>
+          <div class="group-block">
+            <div class="block-head">
+              <span data-i18n="byGroup">按能力组</span>
+              <span class="block-head-note" id="groupTotalNote"></span>
+            </div>
+            <div class="g-rows" id="groupStack"></div>
+            <ul class="g-legend" id="groupLegend"></ul>
+          </div>
+          <p class="card-foot" data-i18n="shareFoot">花瓣大小表示领域主题数，颜色按主题比例分配；悬停查看领域，点击下钻。共享学时在知识领域之间交叉计数。</p>
+        </article>
+
+        <article class="card card--topics">
+          <header class="card-head">
+            <div class="card-head-text">
+              <h2 data-i18n="cardTopicsTitle">主题构成</h2>
+              <p class="card-sub" data-i18n="cardTopicsSub">CS Core / KA Core / 非核心主题的占比。</p>
+            </div>
+            <ul class="mini-legend">
+              <li><span class="dot dot--cs"></span><span data-i18n="legendCs">CS Core</span></li>
+              <li><span class="dot dot--ka"></span><span data-i18n="legendKa">KA Core</span></li>
+              <li><span class="dot dot--non"></span><span data-i18n="legendNon">非核心</span></li>
+            </ul>
+          </header>
+          <div class="topic-rows" id="topicRows"></div>
+        </article>
+
+        <article class="card card--outcomes">
+          <header class="card-head">
+            <div class="card-head-text">
+              <h2 data-i18n="cardOutcomesTitle">示例性学习成果分布</h2>
+              <p class="card-sub" data-i18n="cardOutcomesSub">按能力组与领域拆分示例性学习成果；面积即成果数。</p>
+            </div>
+            <ul class="mini-legend" id="outcomesLegend"></ul>
+          </header>
+          <div class="outcomes-wrap" id="outcomesMap"></div>
+          <p class="card-foot" id="outcomesFoot"></p>
+        </article>
+
+        <article class="card card--scatter">
+          <header class="card-head">
+            <div class="card-head-text">
+              <h2><span data-i18n="cardScatterTitle">领域画像</span><span class="note-slot" data-note-slot="profile"></span></h2>
+              <p class="card-sub" data-i18n="cardScatterSub">横轴单元数，纵轴核心学时，气泡大小为主题数。</p>
+            </div>
+            <ul class="mini-legend" id="scatterLegend"></ul>
+          </header>
+          <div class="scatter-wrap" id="scatter"></div>
+        </article>
+
+        <article class="card card--profile">
+          <header class="card-head">
+            <div class="card-head-text">
+              <h2 data-i18n="cardProfileTitle">领域结构坐标</h2>
+              <p class="card-sub" data-i18n="cardProfileSub">学时、主题、成果密度与非核心占比；圆点越靠右越突出，点击表头可排序。</p>
+            </div>
+          </header>
+          <div class="profile" id="profile"></div>
+          <p class="card-foot" id="profileFoot"></p>
+        </article>
+
+        <article class="card card--table">
+          <header class="card-head">
+            <div class="card-head-text">
+              <h2 data-i18n="cardTableTitle">知识领域明细</h2>
+              <p class="card-sub" data-i18n="cardTableSub">点击表头排序，点击任意行下钻。</p>
+            </div>
+            <span class="table-count" id="tableCount"></span>
+          </header>
+          <div class="table-wrap">
+            <table id="areaTable">
+              <thead>
+                <tr>
+                  <th scope="col" class="th--area" data-sort="name"><button type="button" data-sort="name"><span data-i18n="colArea">知识领域</span><i class="sort-mark" aria-hidden="true"></i></button></th>
+                  <th scope="col" class="col-group" data-sort="group"><button type="button" data-sort="group"><span data-i18n="colGroup">能力组</span><i class="sort-mark" aria-hidden="true"></i></button></th>
+                  <th scope="col" class="num" data-sort="cs"><button type="button" data-sort="cs" class="num">CS<i class="sort-mark" aria-hidden="true"></i></button></th>
+                  <th scope="col" class="num" data-sort="ka"><button type="button" data-sort="ka" class="num">KA<i class="sort-mark" aria-hidden="true"></i></button></th>
+                  <th scope="col" class="num" data-sort="total"><button type="button" data-sort="total" class="num"><span data-i18n="colTotal">合计</span><i class="sort-mark" aria-hidden="true"></i></button></th>
+                  <th scope="col" class="num" data-sort="units"><button type="button" data-sort="units" class="num"><span data-i18n="colUnits">单元</span><i class="sort-mark" aria-hidden="true"></i></button></th>
+                  <th scope="col" class="num" data-sort="topics"><button type="button" data-sort="topics" class="num"><span data-i18n="colTopics">主题</span><i class="sort-mark" aria-hidden="true"></i></button></th>
+                  <th scope="col" class="num col-outcomes" data-sort="outcomes"><button type="button" data-sort="outcomes" class="num"><span data-i18n="colOutcomes">成果</span><i class="sort-mark" aria-hidden="true"></i></button></th>
+                  <th scope="col" class="num col-density" data-sort="density"><button type="button" data-sort="density" class="num"><span data-i18n="colDensity">学时 / 单元</span><i class="sort-mark" aria-hidden="true"></i></button></th>
+                </tr>
+              </thead>
+              <tbody id="areaTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <footer class="page-foot">
+      <p data-i18n="footNote">数据取自 ACM / IEEE-CS / AAAI《Computer Science Curricula 2023》。学时为课堂教学学时；共享学时在多个领域之间交叉计数，因此单个领域的学时不能直接相加比较。17 个领域的标注学时合计为 823。</p>
+      <p class="page-foot-meta">
+        <span>HTML · CSS · Vanilla JS</span>
+        <a href="https://doi.org/10.1145/3664191" target="_blank" rel="noopener noreferrer">DOI</a>
+        <a href="Computer%20Science%20Curricula%202023.pdf" target="_blank" rel="noopener noreferrer" data-i18n="openPdf">原报告 PDF</a>
+      </p>
+    </footer>
+  </main>
+
+  <div class="drawer-scrim" id="drawerScrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1" hidden>
+    <button type="button" class="drawer-handle" id="drawerToggle" aria-pressed="false"
+            aria-label="全屏查看" title="全屏查看">
+      <svg class="handle-chevron" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M9.5 3 4.5 8l5 5" fill="none" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="drawer-head">
+      <div class="drawer-head-main">
+        <span class="drawer-abbr" id="drawerAbbr" aria-hidden="true">AI</span>
+        <div class="drawer-titles">
+          <h2 id="drawerTitle">—</h2>
+          <p id="drawerSub">—</p>
+        </div>
+      </div>
+      <div class="drawer-actions">
+        <div class="lang-switch lang-switch--sm" id="drawerLangSwitch" data-lang-switch role="group"
+             data-i18n-aria="langSwitchLabel" aria-label="界面语言">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <button type="button" data-lang="zh" class="is-active" aria-pressed="true">中</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn drawer-close" id="drawerClose" aria-label="关闭" data-i18n-aria="close">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="note-pop" id="notePop" role="dialog" aria-labelledby="notePopTitle" tabindex="-1" hidden>
+    <div class="note-pop-head">
+      <h3 id="notePopTitle"></h3>
+      <button type="button" class="note-pop-close" id="notePopClose" aria-label="关闭注释" data-i18n-aria="noteClose">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m4.4 4.4 7.2 7.2M11.6 4.4l-7.2 7.2" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="note-pop-body" id="notePopBody"></div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <p style="padding:24px">这个看板需要 JavaScript 才能渲染图表。</p>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
