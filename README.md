@@ -8,8 +8,7 @@
 
 ```powershell
 # 直接双击 index.html，或走 HTTP
-python -m http.server 8000
-# http://127.0.0.1:8000/
+https://limoso174.github.io/dashboard/
 ```
 
 ## 视觉与动效
